@@ -174,23 +174,13 @@ fun StatisticsScreen() {
 
                     Spacer(modifier = Modifier.height(12.dp))
 
-                    ResultRow(
-                        quiz = "Quiz 8",
-                        score = "9 / 10",
-                        accuracy = "90%"
-                    )
-
-                    ResultRow(
-                        quiz = "Quiz 7",
-                        score = "8 / 10",
-                        accuracy = "80%"
-                    )
-
-                    ResultRow(
-                        quiz = "Quiz 6",
-                        score = "7 / 10",
-                        accuracy = "70%"
-                    )
+                    quizResults.take(3).forEachIndexed { index, result ->
+                        ResultRow(
+                            quiz = "Quiz ${quizResults.size - index}",
+                            score = "${result.score} / ${result.totalQuestions}",
+                            accuracy = "${(result.score * 100 / result.totalQuestions)}%"
+                        )
+                    }
                 }
             }
 
