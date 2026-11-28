@@ -107,7 +107,7 @@ fun ActivityScreen() {
     val answers = listOf(
         correctAnswer ?: "Loading...",
         *wrongAnswers[currentQuestion].toTypedArray()
-    )
+    ).shuffled()
 
     Scaffold(
         topBar = {
@@ -139,7 +139,33 @@ fun ActivityScreen() {
                 fontWeight = FontWeight.Bold
             )
 
-            if (errorMessage != null) {
+            if (viewModel.isLoading) {
+
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.primaryContainer
+                    )
+                ) {
+                    Column(
+                        modifier = Modifier.padding(20.dp)
+                    ) {
+                        Text(
+                            text = "Loading word...",
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold
+                        )
+
+                        Spacer(modifier = Modifier.height(8.dp))
+
+                        Text(
+                            text = "Please wait while we prepare your question.",
+                            style = MaterialTheme.typography.bodyMedium
+                        )
+                    }
+                }
+
+            } else if (errorMessage != null) {
 
                 Card(
                     modifier = Modifier.fillMaxWidth(),
@@ -351,11 +377,21 @@ fun ActivityScreen() {
                             currentQuestion++
                             selectedAnswer = null
                             answerSubmitted = false
+                        } else {
+                            currentQuestion = 0
+                            selectedAnswer = null
+                            answerSubmitted = false
                         }
                     },
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text("Next Question")
+                    Text(
+                        if (currentQuestion < quizWords.lastIndex) {
+                            "Next Question"
+                        } else {
+                            "Restart Quiz"
+                        }
+                    )
                 }
             }
 
