@@ -35,11 +35,18 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.wordwise.ui.theme.WordWiseTheme
 import androidx.compose.material3.ExperimentalMaterial3Api
+import org.koin.core.context.startKoin
+import com.example.wordwise.di.appModule
 
 class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        startKoin {
+            modules(appModule)
+        }
+
         enableEdgeToEdge()
 
         setContent {

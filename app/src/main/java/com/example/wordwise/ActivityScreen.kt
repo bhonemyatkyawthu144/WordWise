@@ -32,23 +32,13 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.wordwise.ui.theme.WordWiseTheme
 import androidx.compose.runtime.LaunchedEffect
-import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.wordwise.data.RetrofitClient
-import com.example.wordwise.data.repository.WordRepository
 import com.example.wordwise.viewmodel.WordViewModel
-import com.example.wordwise.viewmodel.WordViewModelFactory
-
-
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ActivityScreen() {
 
-    val viewModel: WordViewModel = viewModel(
-        factory = WordViewModelFactory(
-            WordRepository(RetrofitClient.dictionaryApiService)
-        )
-    )
+    val viewModel: WordViewModel = org.koin.androidx.compose.koinViewModel()
 
     val word = viewModel.word
     val errorMessage = viewModel.errorMessage
