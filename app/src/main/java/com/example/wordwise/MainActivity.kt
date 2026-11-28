@@ -44,7 +44,7 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             WordWiseTheme {
-                WordWiseHomeScreen()
+                WordWiseNavigation()
             }
         }
     }
