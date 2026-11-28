@@ -53,8 +53,18 @@ fun ActivityScreen() {
     val word = viewModel.word
     val errorMessage = viewModel.errorMessage
 
-    LaunchedEffect(Unit) {
-        viewModel.loadWord("curious")
+    val quizWords = listOf(
+        "curious",
+        "brave",
+        "generous",
+        "confident",
+        "ancient"
+    )
+
+    var currentQuestion by remember { mutableStateOf(0) }
+
+    LaunchedEffect(currentQuestion) {
+        viewModel.loadWord(quizWords[currentQuestion])
     }
 
     var selectedAnswer by remember { mutableStateOf<String?>(null) }
@@ -66,11 +76,37 @@ fun ActivityScreen() {
         ?.firstOrNull()
         ?.definition
 
+    val wrongAnswers = listOf(
+        listOf(
+            "Feeling nervous about asking questions.",
+            "Having no interest in learning new things.",
+            "Being unable to understand a simple idea."
+        ),
+        listOf(
+            "Being afraid to try something new.",
+            "Feeling tired after studying.",
+            "Avoiding difficult situations."
+        ),
+        listOf(
+            "Being unwilling to share with others.",
+            "Having difficulty making new friends.",
+            "Being afraid of meeting new people."
+        ),
+        listOf(
+            "Being unsure about your abilities.",
+            "Having difficulty making a decision.",
+            "Feeling unable to speak in front of others."
+        ),
+        listOf(
+            "Something that is happening right now.",
+            "Being created very recently.",
+            "Something that is easy to replace."
+        )
+    )
+
     val answers = listOf(
         correctAnswer ?: "Loading...",
-        "Feeling tired after studying.",
-        "Having difficulty understanding a word.",
-        "Being able to remember everything."
+        *wrongAnswers[currentQuestion].toTypedArray()
     )
 
     Scaffold(
@@ -186,7 +222,7 @@ fun ActivityScreen() {
             }
 
             Text(
-                text = "Question 1 of 5",
+                text = "Question ${currentQuestion + 1} of ${quizWords.size}",
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold
             )
@@ -311,8 +347,11 @@ fun ActivityScreen() {
 
                 OutlinedButton(
                     onClick = {
-                        selectedAnswer = null
-                        answerSubmitted = false
+                        if (currentQuestion < quizWords.lastIndex) {
+                            currentQuestion++
+                            selectedAnswer = null
+                            answerSubmitted = false
+                        }
                     },
                     modifier = Modifier.fillMaxWidth()
                 ) {
