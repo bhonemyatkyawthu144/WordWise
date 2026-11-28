@@ -60,10 +60,14 @@ fun ActivityScreen() {
     var selectedAnswer by remember { mutableStateOf<String?>(null) }
     var answerSubmitted by remember { mutableStateOf(false) }
 
-    val correctAnswer = "Wanting to know or learn something."
+    val correctAnswer = word?.meanings
+        ?.firstOrNull()
+        ?.definitions
+        ?.firstOrNull()
+        ?.definition
 
     val answers = listOf(
-        "Wanting to know or learn something.",
+        correctAnswer ?: "Loading...",
         "Feeling tired after studying.",
         "Having difficulty understanding a word.",
         "Being able to remember everything."
@@ -188,7 +192,7 @@ fun ActivityScreen() {
             )
 
             Text(
-                text = "What does \"curious\" mean?",
+                text = "What does \"${word?.word ?: "this word"}\" mean?",
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold
             )
