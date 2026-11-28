@@ -52,6 +52,7 @@ fun ActivityScreen() {
     )
 
     var currentQuestion by remember { mutableStateOf(0) }
+    var score by remember { mutableStateOf(0) }
 
     LaunchedEffect(currentQuestion) {
         viewModel.loadWord(quizWords[currentQuestion])
@@ -350,6 +351,10 @@ fun ActivityScreen() {
             Button(
                 onClick = {
                     if (selectedAnswer != null) {
+                        if (selectedAnswer == correctAnswer) {
+                            score++
+                        }
+
                         answerSubmitted = true
                     }
                 },
@@ -368,6 +373,12 @@ fun ActivityScreen() {
                             selectedAnswer = null
                             answerSubmitted = false
                         } else {
+                            viewModel.saveQuizResult(
+                                score = score,
+                                totalQuestions = quizWords.size
+                            )
+
+                            score = 0
                             currentQuestion = 0
                             selectedAnswer = null
                             answerSubmitted = false

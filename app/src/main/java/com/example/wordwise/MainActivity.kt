@@ -37,6 +37,7 @@ import com.example.wordwise.ui.theme.WordWiseTheme
 import androidx.compose.material3.ExperimentalMaterial3Api
 import org.koin.core.context.startKoin
 import com.example.wordwise.di.appModule
+import org.koin.android.ext.koin.androidContext
 
 class MainActivity : ComponentActivity() {
 
@@ -44,6 +45,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
 
         startKoin {
+            androidContext(this@MainActivity)
             modules(appModule)
         }
 

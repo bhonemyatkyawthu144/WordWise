@@ -2,12 +2,15 @@ package com.example.wordwise.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.wordwise.data.local.QuizResult
+import com.example.wordwise.data.local.QuizResultDao
 import com.example.wordwise.data.model.WordResponse
 import com.example.wordwise.data.repository.WordRepository
 import kotlinx.coroutines.launch
 
 class WordViewModel(
-    private val repository: WordRepository
+    private val repository: WordRepository,
+    private val quizResultDao: QuizResultDao
 ) : ViewModel() {
 
     var word: WordResponse? = null
@@ -33,6 +36,17 @@ class WordViewModel(
             }
 
             isLoading = false
+        }
+    }
+
+    fun saveQuizResult(score: Int, totalQuestions: Int) {
+        viewModelScope.launch {
+            quizResultDao.insertResult(
+                QuizResult(
+                    score = score,
+                    totalQuestions = totalQuestions
+                )
+            )
         }
     }
 }
