@@ -31,12 +31,31 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.wordwise.ui.theme.WordWiseTheme
+import androidx.compose.runtime.LaunchedEffect
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.wordwise.data.RetrofitClient
+import com.example.wordwise.data.repository.WordRepository
+import com.example.wordwise.viewmodel.WordViewModel
+import com.example.wordwise.viewmodel.WordViewModelFactory
 
 
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ActivityScreen() {
+
+    val viewModel: WordViewModel = viewModel(
+        factory = WordViewModelFactory(
+            WordRepository(RetrofitClient.dictionaryApiService)
+        )
+    )
+
+    val word = viewModel.word
+    val errorMessage = viewModel.errorMessage
+
+    LaunchedEffect(Unit) {
+        viewModel.loadWord("curious")
+    }
 
     var selectedAnswer by remember { mutableStateOf<String?>(null) }
     var answerSubmitted by remember { mutableStateOf(false) }
@@ -80,51 +99,85 @@ fun ActivityScreen() {
                 fontWeight = FontWeight.Bold
             )
 
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.primaryContainer
-                )
-            ) {
-                Column(
-                    modifier = Modifier.padding(20.dp)
+            if (errorMessage != null) {
+
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.errorContainer
+                    )
                 ) {
+                    Column(
+                        modifier = Modifier.padding(20.dp)
+                    ) {
+                        Text(
+                            text = "Unable to load word",
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold
+                        )
 
-                    Text(
-                        text = "Curious",
-                        style = MaterialTheme.typography.headlineMedium,
-                        fontWeight = FontWeight.Bold
+                        Spacer(modifier = Modifier.height(8.dp))
+
+                        Text(
+                            text = "Please check your internet connection and try again.",
+                            style = MaterialTheme.typography.bodyMedium
+                        )
+                    }
+                }
+
+            } else {
+
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.primaryContainer
                     )
+                ) {
+                    Column(
+                        modifier = Modifier.padding(20.dp)
+                    ) {
 
-                    Spacer(modifier = Modifier.height(8.dp))
+                        Text(
+                            text = word?.word ?: "Loading...",
+                            style = MaterialTheme.typography.headlineMedium,
+                            fontWeight = FontWeight.Bold
+                        )
 
-                    Text(
-                        text = "Adjective",
-                        style = MaterialTheme.typography.labelLarge,
-                        color = MaterialTheme.colorScheme.primary
-                    )
+                        Spacer(modifier = Modifier.height(8.dp))
 
-                    Spacer(modifier = Modifier.height(12.dp))
+                        Text(
+                            text = word?.meanings?.firstOrNull()?.partOfSpeech ?: "",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.primary
+                        )
 
-                    Text(
-                        text = "Wanting to know or learn something.",
-                        style = MaterialTheme.typography.bodyLarge
-                    )
+                        Spacer(modifier = Modifier.height(12.dp))
 
-                    Spacer(modifier = Modifier.height(12.dp))
+                        Text(
+                            text = word?.meanings?.firstOrNull()
+                                ?.definitions?.firstOrNull()
+                                ?.definition ?: "Loading definition...",
+                            style = MaterialTheme.typography.bodyLarge
+                        )
 
-                    Text(
-                        text = "Example",
-                        style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.Bold
-                    )
+                        Spacer(modifier = Modifier.height(12.dp))
 
-                    Spacer(modifier = Modifier.height(4.dp))
+                        Text(
+                            text = "Example",
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.Bold
+                        )
 
-                    Text(
-                        text = "She was curious about how the machine worked.",
-                        style = MaterialTheme.typography.bodyMedium
-                    )
+                        Spacer(modifier = Modifier.height(4.dp))
+
+                        Text(
+                            text = word?.meanings?.firstOrNull()
+                                ?.definitions?.firstOrNull()
+                                ?.example
+                                ?: "No example available.",
+                            style = MaterialTheme.typography.bodyMedium
+                        )
+                    }
                 }
             }
 
