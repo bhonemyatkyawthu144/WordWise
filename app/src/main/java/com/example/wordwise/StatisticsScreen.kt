@@ -25,10 +25,20 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.wordwise.ui.theme.WordWiseTheme
+import androidx.compose.runtime.LaunchedEffect
+import com.example.wordwise.viewmodel.WordViewModel
+import org.koin.androidx.compose.koinViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun StatisticsScreen() {
+    val viewModel: WordViewModel = koinViewModel()
+
+    LaunchedEffect(Unit) {
+        viewModel.loadQuizResults()
+    }
+
+    val quizResults = viewModel.quizResults
 
     Scaffold(
         topBar = {
@@ -71,7 +81,11 @@ fun StatisticsScreen() {
             ) {
 
                 StatisticCard(
-                    value = "82%",
+                    value = if (quizResults.isNotEmpty()) {
+                        "${(quizResults.sumOf { it.score } * 100 / quizResults.sumOf { it.totalQuestions })}%"
+                    } else {
+                        "0%"
+                    },
                     label = "Accuracy",
                     modifier = Modifier.weight(1f)
                 )
@@ -89,13 +103,17 @@ fun StatisticsScreen() {
             ) {
 
                 StatisticCard(
-                    value = "8",
+                    value = quizResults.size.toString(),
                     label = "Quizzes",
                     modifier = Modifier.weight(1f)
                 )
 
                 StatisticCard(
-                    value = "95%",
+                    value = if (quizResults.isNotEmpty()) {
+                        "${(quizResults.maxOf { it.score.toFloat() / it.totalQuestions * 100 }).toInt()}%"
+                    } else {
+                        "0%"
+                    },
                     label = "Best Score",
                     modifier = Modifier.weight(1f)
                 )

@@ -7,6 +7,9 @@ import com.example.wordwise.data.local.QuizResultDao
 import com.example.wordwise.data.model.WordResponse
 import com.example.wordwise.data.repository.WordRepository
 import kotlinx.coroutines.launch
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 
 class WordViewModel(
     private val repository: WordRepository,
@@ -47,6 +50,14 @@ class WordViewModel(
                     totalQuestions = totalQuestions
                 )
             )
+        }
+    }
+    var quizResults by mutableStateOf<List<QuizResult>>(emptyList())
+        private set
+
+    fun loadQuizResults() {
+        viewModelScope.launch {
+            quizResults = quizResultDao.getAllResults()
         }
     }
 }
