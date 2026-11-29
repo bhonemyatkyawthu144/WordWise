@@ -24,4 +24,14 @@ class QuizStatisticsTest {
 
         assertEquals(100.0, accuracy, 0.01)
     }
+
+    @Test
+    fun calculateAccuracy_returns0PercentForZeroScore() {
+        val score = 0
+        val totalQuestions = 5
+
+        val accuracy = (score.toDouble() / totalQuestions) * 100
+
+        assertEquals(0.0, accuracy, 0.01)
+    }
 }
