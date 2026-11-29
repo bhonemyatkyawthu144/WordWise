@@ -32,6 +32,7 @@ fun WordWiseNavigation() {
 
     val navController = rememberNavController()
     var selectedQuestionCount by remember { mutableStateOf(10) }
+    var selectedDifficulty by remember { mutableStateOf("Medium") }
 
     Scaffold(
         bottomBar = {
@@ -54,7 +55,8 @@ fun WordWiseNavigation() {
 
             composable(ACTIVITY_ROUTE) {
                 ActivityScreen(
-                    questionCount = selectedQuestionCount
+                    questionCount = selectedQuestionCount,
+                    difficulty = selectedDifficulty
                 )
             }
 
@@ -65,7 +67,9 @@ fun WordWiseNavigation() {
             composable(SETTINGS_ROUTE) {
                 SettingsScreen(
                     selectedQuestionCount = selectedQuestionCount,
-                    onQuestionCountChange = { selectedQuestionCount = it }
+                    onQuestionCountChange = { selectedQuestionCount = it },
+                    selectedDifficulty = selectedDifficulty,
+                    onDifficultyChange = { selectedDifficulty = it }
                 )
             }
         }

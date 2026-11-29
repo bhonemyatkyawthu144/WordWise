@@ -37,7 +37,8 @@ import com.example.wordwise.viewmodel.WordViewModel
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ActivityScreen(
-    questionCount: Int
+    questionCount: Int,
+    difficulty: String
 ) {
 
     val viewModel: WordViewModel = org.koin.androidx.compose.koinViewModel()
@@ -45,23 +46,65 @@ fun ActivityScreen(
     val word = viewModel.word
     val errorMessage = viewModel.errorMessage
 
-    val allQuizWords = listOf(
-        "curious",
+    val easyWords = listOf(
+        "happy",
         "brave",
+        "honest",
+        "clever",
+        "friendly",
+        "quiet",
+        "simple",
+        "strong",
+        "kind",
+        "careful",
+        "helpful",
+        "polite",
+        "bright",
+        "calm",
+        "quick"
+    )
+
+    val mediumWords = listOf(
+        "curious",
         "generous",
         "confident",
         "ancient",
-        "honest",
-        "clever",
         "patient",
         "fragile",
         "enormous",
         "eager",
         "reliable",
         "cautious",
-        "joyful",
-        "ordinary"
+        "creative",
+        "responsible",
+        "ordinary",
+        "determined",
+        "comfortable"
     )
+
+    val hardWords = listOf(
+        "persistent",
+        "reluctant",
+        "significant",
+        "ambitious",
+        "accurate",
+        "essential",
+        "independent",
+        "responsible",
+        "conventional",
+        "complex",
+        "efficient",
+        "consequence",
+        "temporary",
+        "substantial",
+        "remarkable"
+    )
+
+    val allQuizWords = when (difficulty) {
+        "Easy" -> easyWords
+        "Hard" -> hardWords
+        else -> mediumWords
+    }
 
     val quizWords = allQuizWords.take(
         questionCount.coerceIn(5, allQuizWords.size)
@@ -83,93 +126,236 @@ fun ActivityScreen(
         ?.firstOrNull()
         ?.definition
 
-    val wrongAnswers = listOf(
-        listOf(
-            "Feeling nervous about asking questions.",
+    val wrongAnswersByWord = mapOf(
+        "happy" to listOf(
+            "Feeling worried about something.",
+            "Being unable to make a decision.",
+            "Having no interest in other people."
+        ),
+        "brave" to listOf(
+            "Being afraid to face a difficult situation.",
+            "Feeling tired after doing something.",
+            "Avoiding something because it is easy."
+        ),
+        "honest" to listOf(
+            "Being unwilling to tell the truth.",
+            "Trying to hide important information.",
+            "Changing a story to avoid responsibility."
+        ),
+        "clever" to listOf(
+            "Having difficulty understanding simple ideas.",
+            "Being unable to solve problems.",
+            "Having little interest in learning."
+        ),
+        "friendly" to listOf(
+            "Being unwilling to talk to others.",
+            "Having a negative attitude toward people.",
+            "Avoiding all social situations."
+        ),
+        "quiet" to listOf(
+            "Making a lot of noise.",
+            "Speaking very loudly.",
+            "Being difficult to control."
+        ),
+        "simple" to listOf(
+            "Being extremely complicated.",
+            "Being difficult to understand.",
+            "Containing many unnecessary parts."
+        ),
+        "strong" to listOf(
+            "Having very little physical power.",
+            "Being unable to carry heavy objects.",
+            "Easily becoming damaged."
+        ),
+        "kind" to listOf(
+            "Being unfriendly toward others.",
+            "Refusing to help people.",
+            "Treating people without respect."
+        ),
+        "careful" to listOf(
+            "Doing things without thinking.",
+            "Ignoring possible problems.",
+            "Making decisions very quickly."
+        ),
+        "helpful" to listOf(
+            "Refusing to assist other people.",
+            "Making a problem more difficult.",
+            "Avoiding people who need support."
+        ),
+        "polite" to listOf(
+            "Being rude toward other people.",
+            "Ignoring basic manners.",
+            "Speaking disrespectfully."
+        ),
+        "bright" to listOf(
+            "Having very little light.",
+            "Being difficult to notice.",
+            "Having a dark appearance."
+        ),
+        "calm" to listOf(
+            "Feeling extremely angry.",
+            "Being nervous and worried.",
+            "Reacting strongly to every situation."
+        ),
+        "quick" to listOf(
+            "Moving very slowly.",
+            "Taking a long time to finish.",
+            "Being unable to react quickly."
+        ),
+
+        "curious" to listOf(
             "Having no interest in learning new things.",
-            "Being unable to understand a simple idea."
+            "Avoiding questions about unfamiliar topics.",
+            "Being unwilling to explore new ideas."
         ),
-        listOf(
-            "Being afraid to try something new.",
-            "Feeling tired after studying.",
-            "Avoiding difficult situations."
-        ),
-        listOf(
+        "generous" to listOf(
             "Being unwilling to share with others.",
-            "Having difficulty making new friends.",
-            "Being afraid of meeting new people."
+            "Keeping everything for yourself.",
+            "Refusing to help people in need."
         ),
-        listOf(
+        "confident" to listOf(
             "Being unsure about your abilities.",
-            "Having difficulty making a decision.",
-            "Feeling unable to speak in front of others."
+            "Feeling unable to make decisions.",
+            "Being afraid to express your ideas."
         ),
-        listOf(
-            "Something that is happening right now.",
-            "Being created very recently.",
-            "Something that is easy to replace."
+        "ancient" to listOf(
+            "Something that was created very recently.",
+            "Something that is completely new.",
+            "Something that will happen in the future."
         ),
-        listOf(
-            "Being unable to tell the truth.",
-            "Having difficulty remembering information.",
-            "Being afraid of meeting new people."
-        ),
-        listOf(
-            "Being unable to solve a problem.",
-            "Having a serious or unfriendly personality.",
-            "Being unwilling to learn new things."
-        ),
-        listOf(
+        "patient" to listOf(
+            "Becoming angry when things take time.",
             "Being unable to wait for something.",
-            "Feeling angry about a situation.",
-            "Being unwilling to help other people."
+            "Wanting everything to happen immediately."
         ),
-        listOf(
-            "Something that breaks very easily.",
-            "Something that is difficult to see.",
-            "Something that cannot be moved."
+        "fragile" to listOf(
+            "Something that is very difficult to break.",
+            "Something that can withstand heavy pressure.",
+            "Something that is extremely strong."
         ),
-        listOf(
-            "Something that is very small.",
-            "Something that is difficult to remember.",
-            "Something that moves very slowly."
+        "enormous" to listOf(
+            "Something that is extremely small.",
+            "Something that takes up very little space.",
+            "Something that is smaller than average."
         ),
-        listOf(
-            "Having no interest in something.",
-            "Feeling worried about the future.",
-            "Being unwilling to participate."
+        "eager" to listOf(
+            "Having no interest in doing something.",
+            "Being unwilling to participate.",
+            "Wanting to avoid an activity."
         ),
-        listOf(
+        "reliable" to listOf(
             "Someone who cannot be trusted.",
-            "Someone who often changes their plans.",
-            "Someone who avoids responsibility."
+            "Someone who often fails to keep promises.",
+            "Someone who frequently changes plans."
         ),
-        listOf(
-            "Being careless about possible problems.",
-            "Being unwilling to take action.",
-            "Feeling excited about something."
+        "cautious" to listOf(
+            "Acting without thinking about danger.",
+            "Ignoring possible risks.",
+            "Taking unnecessary risks."
         ),
-        listOf(
-            "Feeling unhappy about a situation.",
-            "Being afraid of trying new things.",
-            "Having difficulty communicating with others."
+        "creative" to listOf(
+            "Having difficulty producing new ideas.",
+            "Always following exactly the same method.",
+            "Being unable to imagine different possibilities."
         ),
-        listOf(
-            "Something that is very unusual.",
-            "Something that is difficult to understand.",
-            "Something that happens very quickly."
+        "responsible" to listOf(
+            "Avoiding duties and obligations.",
+            "Refusing to accept the results of your actions.",
+            "Ignoring important tasks."
+        ),
+        "ordinary" to listOf(
+            "Something that is extremely unusual.",
+            "Something that is rare and unexpected.",
+            "Something that is completely unique."
+        ),
+        "determined" to listOf(
+            "Giving up easily when something is difficult.",
+            "Being unwilling to continue a task.",
+            "Changing your goal whenever problems appear."
+        ),
+        "comfortable" to listOf(
+            "Feeling physically uncomfortable.",
+            "Being difficult to relax in.",
+            "Causing pain or discomfort."
+        ),
+
+        "persistent" to listOf(
+            "Giving up after the first difficulty.",
+            "Stopping an activity immediately.",
+            "Being unwilling to continue trying."
+        ),
+        "reluctant" to listOf(
+            "Being very willing to do something.",
+            "Showing great enthusiasm for an activity.",
+            "Wanting to participate immediately."
+        ),
+        "significant" to listOf(
+            "Having very little importance.",
+            "Being completely unimportant.",
+            "Having no noticeable effect."
+        ),
+        "ambitious" to listOf(
+            "Having no desire to achieve anything.",
+            "Being satisfied with never improving.",
+            "Avoiding challenging goals."
+        ),
+        "accurate" to listOf(
+            "Containing many mistakes.",
+            "Being incorrect or unreliable.",
+            "Not matching the real facts."
+        ),
+        "essential" to listOf(
+            "Something that is completely unnecessary.",
+            "Something that can easily be removed.",
+            "Something that has no importance."
+        ),
+        "independent" to listOf(
+            "Always needing other people for help.",
+            "Being unable to make decisions alone.",
+            "Depending completely on someone else."
+        ),
+        "conventional" to listOf(
+            "Being completely unusual or unconventional.",
+            "Rejecting commonly accepted practices.",
+            "Being unlike normal traditions."
+        ),
+        "complex" to listOf(
+            "Being very easy to understand.",
+            "Having only one simple part.",
+            "Requiring almost no thought."
+        ),
+        "efficient" to listOf(
+            "Wasting a lot of time and resources.",
+            "Working very slowly without good results.",
+            "Using more resources than necessary."
+        ),
+        "consequence" to listOf(
+            "Something that happens before an event.",
+            "A decision made without any result.",
+            "An unrelated event."
+        ),
+        "temporary" to listOf(
+            "Continuing permanently.",
+            "Existing for a very long time.",
+            "Never expected to end."
+        ),
+        "substantial" to listOf(
+            "Very small or insignificant.",
+            "Having almost no importance.",
+            "Being much less than expected."
+        ),
+        "remarkable" to listOf(
+            "Being completely ordinary.",
+            "Not attracting any attention.",
+            "Being difficult to notice."
         )
     )
 
     val answers = listOf(
         correctAnswer ?: "Loading...",
-        *wrongAnswers.getOrElse(currentQuestion) {
-            listOf(
-                "Something completely different.",
-                "An unrelated idea.",
-                "A meaning that does not fit the word."
-            )
-        }.toTypedArray()
+        *wrongAnswersByWord[quizWords[currentQuestion]]
+            .orEmpty()
+            .toTypedArray()
     ).shuffled()
 
     Scaffold(
@@ -478,7 +664,8 @@ fun ActivityScreen(
 fun ActivityScreenPreview() {
     WordWiseTheme {
         ActivityScreen(
-            questionCount = 10
+            questionCount = 10,
+            difficulty = "Medium"
         )
     }
 }

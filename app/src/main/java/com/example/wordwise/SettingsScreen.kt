@@ -34,10 +34,10 @@ import com.example.wordwise.ui.theme.WordWiseTheme
 @Composable
 fun SettingsScreen(
     selectedQuestionCount: Int,
-    onQuestionCountChange: (Int) -> Unit
+    onQuestionCountChange: (Int) -> Unit,
+    selectedDifficulty: String,
+    onDifficultyChange: (String) -> Unit
 ) {
-
-    var selectedDifficulty by remember { mutableStateOf("Medium") }
     var darkModeEnabled by remember { mutableStateOf(false) }
     var soundEnabled by remember { mutableStateOf(true) }
 
@@ -105,7 +105,7 @@ fun SettingsScreen(
                             FilterChip(
                                 selected = selectedDifficulty == difficulty,
                                 onClick = {
-                                    selectedDifficulty = difficulty
+                                    onDifficultyChange(difficulty)
                                 },
                                 label = {
                                     Text(difficulty)
@@ -247,7 +247,9 @@ fun SettingsScreenPreview() {
     WordWiseTheme {
         SettingsScreen(
             selectedQuestionCount = 10,
-            onQuestionCountChange = {}
+            onQuestionCountChange = {},
+            selectedDifficulty = "Medium",
+            onDifficultyChange = {}
         )
     }
 }
