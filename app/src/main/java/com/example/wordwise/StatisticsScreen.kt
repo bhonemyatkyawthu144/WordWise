@@ -91,7 +91,7 @@ fun StatisticsScreen() {
                 )
 
                 StatisticCard(
-                    value = "12",
+                    value = quizResults.sumOf { it.totalQuestions }.toString(),
                     label = "Words",
                     modifier = Modifier.weight(1f)
                 )
@@ -145,14 +145,25 @@ fun StatisticsScreen() {
                     Spacer(modifier = Modifier.height(16.dp))
 
                     LinearProgressIndicator(
-                        progress = { 0.82f },
+                        progress = {
+                            if (quizResults.isNotEmpty()) {
+                                quizResults.sumOf { it.score }.toFloat() /
+                                        quizResults.sumOf { it.totalQuestions }.toFloat()
+                            } else {
+                                0f
+                            }
+                        },
                         modifier = Modifier.fillMaxWidth()
                     )
 
                     Spacer(modifier = Modifier.height(8.dp))
 
                     Text(
-                        text = "82% accuracy",
+                        text = if (quizResults.isNotEmpty()) {
+                            "${quizResults.sumOf { it.score } * 100 / quizResults.sumOf { it.totalQuestions }}% accuracy"
+                        } else {
+                            "0% accuracy"
+                        },
                         style = MaterialTheme.typography.labelLarge,
                         fontWeight = FontWeight.Bold
                     )

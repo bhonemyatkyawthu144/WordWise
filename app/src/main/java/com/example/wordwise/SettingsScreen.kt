@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -28,16 +27,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.wordwise.ui.theme.WordWiseTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SettingsScreen() {
+fun SettingsScreen(
+    selectedQuestionCount: Int,
+    onQuestionCountChange: (Int) -> Unit
+) {
 
     var selectedDifficulty by remember { mutableStateOf("Medium") }
-    var selectedQuestionCount by remember { mutableStateOf("10") }
     var darkModeEnabled by remember { mutableStateOf(false) }
     var soundEnabled by remember { mutableStateOf(true) }
 
@@ -141,12 +141,12 @@ fun SettingsScreen() {
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
 
-                        listOf("5", "10", "15").forEach { count ->
+                        listOf(5, 10, 15).forEach { count ->
 
                             FilterChip(
                                 selected = selectedQuestionCount == count,
                                 onClick = {
-                                    selectedQuestionCount = count
+                                    onQuestionCountChange(count)
                                 },
                                 label = {
                                     Text("$count questions")
@@ -245,6 +245,9 @@ fun SettingsScreen() {
 @Composable
 fun SettingsScreenPreview() {
     WordWiseTheme {
-        SettingsScreen()
+        SettingsScreen(
+            selectedQuestionCount = 10,
+            onQuestionCountChange = {}
+        )
     }
 }

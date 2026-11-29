@@ -36,19 +36,35 @@ import com.example.wordwise.viewmodel.WordViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ActivityScreen() {
+fun ActivityScreen(
+    questionCount: Int
+) {
 
     val viewModel: WordViewModel = org.koin.androidx.compose.koinViewModel()
 
     val word = viewModel.word
     val errorMessage = viewModel.errorMessage
 
-    val quizWords = listOf(
+    val allQuizWords = listOf(
         "curious",
         "brave",
         "generous",
         "confident",
-        "ancient"
+        "ancient",
+        "honest",
+        "clever",
+        "patient",
+        "fragile",
+        "enormous",
+        "eager",
+        "reliable",
+        "cautious",
+        "joyful",
+        "ordinary"
+    )
+
+    val quizWords = allQuizWords.take(
+        questionCount.coerceIn(5, allQuizWords.size)
     )
 
     var currentQuestion by remember { mutableStateOf(0) }
@@ -97,7 +113,13 @@ fun ActivityScreen() {
 
     val answers = listOf(
         correctAnswer ?: "Loading...",
-        *wrongAnswers[currentQuestion].toTypedArray()
+        *wrongAnswers.getOrElse(currentQuestion) {
+            listOf(
+                "Something completely different.",
+                "An unrelated idea.",
+                "A meaning that does not fit the word."
+            )
+        }.toTypedArray()
     ).shuffled()
 
     Scaffold(
@@ -405,6 +427,8 @@ fun ActivityScreen() {
 @Composable
 fun ActivityScreenPreview() {
     WordWiseTheme {
-        ActivityScreen()
+        ActivityScreen(
+            questionCount = 10
+        )
     }
 }

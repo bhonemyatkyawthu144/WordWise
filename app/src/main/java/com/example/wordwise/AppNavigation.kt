@@ -17,6 +17,10 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.compose.ui.Modifier
 import androidx.compose.foundation.layout.padding
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.remember
 
 private const val HOME_ROUTE = "home"
 private const val ACTIVITY_ROUTE = "activity"
@@ -27,6 +31,7 @@ private const val SETTINGS_ROUTE = "settings"
 fun WordWiseNavigation() {
 
     val navController = rememberNavController()
+    var selectedQuestionCount by remember { mutableStateOf(10) }
 
     Scaffold(
         bottomBar = {
@@ -44,7 +49,9 @@ fun WordWiseNavigation() {
             }
 
             composable(ACTIVITY_ROUTE) {
-                ActivityScreen()
+                ActivityScreen(
+                    questionCount = selectedQuestionCount
+                )
             }
 
             composable(STATISTICS_ROUTE) {
@@ -52,7 +59,10 @@ fun WordWiseNavigation() {
             }
 
             composable(SETTINGS_ROUTE) {
-                SettingsScreen()
+                SettingsScreen(
+                    selectedQuestionCount = selectedQuestionCount,
+                    onQuestionCountChange = { selectedQuestionCount = it }
+                )
             }
         }
     }
