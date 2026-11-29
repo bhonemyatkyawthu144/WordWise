@@ -38,6 +38,9 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import org.koin.core.context.startKoin
 import com.example.wordwise.di.appModule
 import org.koin.android.ext.koin.androidContext
+import androidx.compose.runtime.LaunchedEffect
+import org.koin.androidx.compose.koinViewModel
+import com.example.wordwise.viewmodel.WordViewModel
 
 class MainActivity : ComponentActivity() {
 
@@ -61,7 +64,17 @@ class MainActivity : ComponentActivity() {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun WordWiseHomeScreen() {
+fun WordWiseHomeScreen(
+    onStartQuiz: () -> Unit
+) {
+
+    val viewModel: WordViewModel = koinViewModel()
+
+    LaunchedEffect(Unit) {
+        viewModel.loadQuizResults()
+    }
+
+    val quizResults = viewModel.quizResults
 
     Scaffold(
         topBar = {
@@ -150,9 +163,7 @@ fun WordWiseHomeScreen() {
             }
 
             Button(
-                onClick = {
-                    // Quiz navigation will be added later
-                },
+                    onClick = onStartQuiz,
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Icon(
@@ -178,14 +189,18 @@ fun WordWiseHomeScreen() {
 
                 ProgressCard(
                     icon = Icons.Default.MenuBook,
-                    value = "12",
+                    value = quizResults.sumOf { it.totalQuestions }.toString(),
                     label = "Words",
                     modifier = Modifier.weight(1f)
                 )
 
                 ProgressCard(
                     icon = Icons.Default.Star,
-                    value = "82%",
+                    value = if (quizResults.isNotEmpty()) {
+                        "${quizResults.sumOf { it.score } * 100 / quizResults.sumOf { it.totalQuestions }}%"
+                    } else {
+                        "0%"
+                    },
                     label = "Accuracy",
                     modifier = Modifier.weight(1f)
                 )

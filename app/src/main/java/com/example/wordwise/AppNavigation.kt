@@ -45,7 +45,11 @@ fun WordWiseNavigation() {
             modifier = Modifier.padding(innerPadding)
         ) {
             composable(HOME_ROUTE) {
-                WordWiseHomeScreen()
+                WordWiseHomeScreen(
+                    onStartQuiz = {
+                        navController.navigate(ACTIVITY_ROUTE)
+                    }
+                )
             }
 
             composable(ACTIVITY_ROUTE) {
