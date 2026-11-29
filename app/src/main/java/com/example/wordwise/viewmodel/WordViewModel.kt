@@ -30,6 +30,7 @@ class WordViewModel(
 
             isLoading = true
             errorMessage = null
+            word = null
 
             try {
                 word = repository.getWord(wordText)

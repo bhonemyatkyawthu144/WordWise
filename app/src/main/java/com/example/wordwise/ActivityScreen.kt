@@ -108,6 +108,56 @@ fun ActivityScreen(
             "Something that is happening right now.",
             "Being created very recently.",
             "Something that is easy to replace."
+        ),
+        listOf(
+            "Being unable to tell the truth.",
+            "Having difficulty remembering information.",
+            "Being afraid of meeting new people."
+        ),
+        listOf(
+            "Being unable to solve a problem.",
+            "Having a serious or unfriendly personality.",
+            "Being unwilling to learn new things."
+        ),
+        listOf(
+            "Being unable to wait for something.",
+            "Feeling angry about a situation.",
+            "Being unwilling to help other people."
+        ),
+        listOf(
+            "Something that breaks very easily.",
+            "Something that is difficult to see.",
+            "Something that cannot be moved."
+        ),
+        listOf(
+            "Something that is very small.",
+            "Something that is difficult to remember.",
+            "Something that moves very slowly."
+        ),
+        listOf(
+            "Having no interest in something.",
+            "Feeling worried about the future.",
+            "Being unwilling to participate."
+        ),
+        listOf(
+            "Someone who cannot be trusted.",
+            "Someone who often changes their plans.",
+            "Someone who avoids responsibility."
+        ),
+        listOf(
+            "Being careless about possible problems.",
+            "Being unwilling to take action.",
+            "Feeling excited about something."
+        ),
+        listOf(
+            "Feeling unhappy about a situation.",
+            "Being afraid of trying new things.",
+            "Having difficulty communicating with others."
+        ),
+        listOf(
+            "Something that is very unusual.",
+            "Something that is difficult to understand.",
+            "Something that happens very quickly."
         )
     )
 
