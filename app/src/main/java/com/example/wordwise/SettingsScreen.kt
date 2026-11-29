@@ -36,9 +36,10 @@ fun SettingsScreen(
     selectedQuestionCount: Int,
     onQuestionCountChange: (Int) -> Unit,
     selectedDifficulty: String,
-    onDifficultyChange: (String) -> Unit
+    onDifficultyChange: (String) -> Unit,
+    darkModeEnabled: Boolean,
+    onDarkModeChange: (Boolean) -> Unit
 ) {
-    var darkModeEnabled by remember { mutableStateOf(false) }
     var soundEnabled by remember { mutableStateOf(true) }
 
     Scaffold(
@@ -189,9 +190,7 @@ fun SettingsScreen(
 
                         Switch(
                             checked = darkModeEnabled,
-                            onCheckedChange = {
-                                darkModeEnabled = it
-                            }
+                            onCheckedChange = { onDarkModeChange(it) }
                         )
                     }
                 }
@@ -249,7 +248,9 @@ fun SettingsScreenPreview() {
             selectedQuestionCount = 10,
             onQuestionCountChange = {},
             selectedDifficulty = "Medium",
-            onDifficultyChange = {}
+            onDifficultyChange = {},
+            darkModeEnabled = false,
+            onDarkModeChange = {}
         )
     }
 }

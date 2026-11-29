@@ -55,9 +55,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
 
         setContent {
-            WordWiseTheme {
-                WordWiseNavigation()
-            }
+            WordWiseNavigation()
         }
     }
 }

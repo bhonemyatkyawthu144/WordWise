@@ -21,6 +21,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
+import com.example.wordwise.ui.theme.WordWiseTheme
 
 private const val HOME_ROUTE = "home"
 private const val ACTIVITY_ROUTE = "activity"
@@ -31,46 +32,61 @@ private const val SETTINGS_ROUTE = "settings"
 fun WordWiseNavigation() {
 
     val navController = rememberNavController()
+
     var selectedQuestionCount by remember { mutableStateOf(10) }
     var selectedDifficulty by remember { mutableStateOf("Medium") }
+    var darkModeEnabled by remember { mutableStateOf(false) }
 
-    Scaffold(
-        bottomBar = {
-            WordWiseBottomNavigation(navController)
-        }
-    ) { innerPadding ->
-
-        NavHost(
-            navController = navController,
-            startDestination = HOME_ROUTE,
-            modifier = Modifier.padding(innerPadding)
-        ) {
-            composable(HOME_ROUTE) {
-                WordWiseHomeScreen(
-                    onStartQuiz = {
-                        navController.navigate(ACTIVITY_ROUTE)
-                    }
-                )
+    WordWiseTheme(
+        darkTheme = darkModeEnabled
+    ) {
+        Scaffold(
+            bottomBar = {
+                WordWiseBottomNavigation(navController)
             }
+        ) { innerPadding ->
 
-            composable(ACTIVITY_ROUTE) {
-                ActivityScreen(
-                    questionCount = selectedQuestionCount,
-                    difficulty = selectedDifficulty
-                )
-            }
+            NavHost(
+                navController = navController,
+                startDestination = HOME_ROUTE,
+                modifier = Modifier.padding(innerPadding)
+            ) {
 
-            composable(STATISTICS_ROUTE) {
-                StatisticsScreen()
-            }
+                composable(HOME_ROUTE) {
+                    WordWiseHomeScreen(
+                        onStartQuiz = {
+                            navController.navigate(ACTIVITY_ROUTE)
+                        }
+                    )
+                }
 
-            composable(SETTINGS_ROUTE) {
-                SettingsScreen(
-                    selectedQuestionCount = selectedQuestionCount,
-                    onQuestionCountChange = { selectedQuestionCount = it },
-                    selectedDifficulty = selectedDifficulty,
-                    onDifficultyChange = { selectedDifficulty = it }
-                )
+                composable(ACTIVITY_ROUTE) {
+                    ActivityScreen(
+                        questionCount = selectedQuestionCount,
+                        difficulty = selectedDifficulty
+                    )
+                }
+
+                composable(STATISTICS_ROUTE) {
+                    StatisticsScreen()
+                }
+
+                composable(SETTINGS_ROUTE) {
+                    SettingsScreen(
+                        selectedQuestionCount = selectedQuestionCount,
+                        onQuestionCountChange = {
+                            selectedQuestionCount = it
+                        },
+                        selectedDifficulty = selectedDifficulty,
+                        onDifficultyChange = {
+                            selectedDifficulty = it
+                        },
+                        darkModeEnabled = darkModeEnabled,
+                        onDarkModeChange = {
+                            darkModeEnabled = it
+                        }
+                    )
+                }
             }
         }
     }
