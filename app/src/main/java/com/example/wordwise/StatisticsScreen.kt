@@ -92,7 +92,7 @@ fun StatisticsScreen() {
 
                 StatisticCard(
                     value = quizResults.sumOf { it.totalQuestions }.toString(),
-                    label = "Words",
+                    label = "Questions Answered",
                     modifier = Modifier.weight(1f)
                 )
             }
