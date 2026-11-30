@@ -34,4 +34,6 @@ class QuizStatisticsTest {
 
         assertEquals(0.0, accuracy, 0.01)
     }
+
+
 }
