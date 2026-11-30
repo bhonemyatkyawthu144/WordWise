@@ -33,18 +33,31 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.example.wordwise.ui.theme.WordWiseTheme
 import androidx.compose.runtime.LaunchedEffect
 import com.example.wordwise.viewmodel.WordViewModel
+import android.media.AudioManager
+import android.media.ToneGenerator
+import androidx.compose.runtime.DisposableEffect
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ActivityScreen(
     questionCount: Int,
-    difficulty: String
+    difficulty: String,
+    soundEnabled: Boolean
 ) {
 
     val viewModel: WordViewModel = org.koin.androidx.compose.koinViewModel()
 
     val word = viewModel.word
     val errorMessage = viewModel.errorMessage
+    val toneGenerator = remember {
+        ToneGenerator(AudioManager.STREAM_NOTIFICATION, 80)
+    }
+
+    DisposableEffect(Unit) {
+        onDispose {
+            toneGenerator.release()
+        }
+    }
 
     val easyWords = listOf(
         "happy",
@@ -609,8 +622,19 @@ fun ActivityScreen(
             Button(
                 onClick = {
                     if (selectedAnswer != null) {
-                        if (selectedAnswer == correctAnswer) {
+
+                        val isCorrect = selectedAnswer == correctAnswer
+
+                        if (isCorrect) {
                             score++
+
+                            if (soundEnabled) {
+                                toneGenerator.startTone(ToneGenerator.TONE_PROP_ACK, 150)
+                            }
+                        } else {
+                            if (soundEnabled) {
+                                toneGenerator.startTone(ToneGenerator.TONE_PROP_NACK, 150)
+                            }
                         }
 
                         answerSubmitted = true
@@ -665,7 +689,8 @@ fun ActivityScreenPreview() {
     WordWiseTheme {
         ActivityScreen(
             questionCount = 10,
-            difficulty = "Medium"
+            difficulty = "Medium",
+            soundEnabled = true
         )
     }
 }

@@ -35,6 +35,7 @@ fun WordWiseNavigation() {
 
     var selectedQuestionCount by remember { mutableStateOf(10) }
     var selectedDifficulty by remember { mutableStateOf("Medium") }
+    var soundEnabled by remember { mutableStateOf(true) }
     var darkModeEnabled by remember { mutableStateOf(false) }
 
     WordWiseTheme(
@@ -63,7 +64,8 @@ fun WordWiseNavigation() {
                 composable(ACTIVITY_ROUTE) {
                     ActivityScreen(
                         questionCount = selectedQuestionCount,
-                        difficulty = selectedDifficulty
+                        difficulty = selectedDifficulty,
+                        soundEnabled = soundEnabled
                     )
                 }
 
@@ -84,6 +86,10 @@ fun WordWiseNavigation() {
                         darkModeEnabled = darkModeEnabled,
                         onDarkModeChange = {
                             darkModeEnabled = it
+                        },
+                        soundEnabled = soundEnabled,
+                        onSoundChange = {
+                            soundEnabled = it
                         }
                     )
                 }
