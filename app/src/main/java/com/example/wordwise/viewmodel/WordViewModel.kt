@@ -10,10 +10,12 @@ import kotlinx.coroutines.launch
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
+import com.example.wordwise.data.local.UserPreferences
 
 class WordViewModel(
     private val repository: WordRepository,
-    private val quizResultDao: QuizResultDao
+    private val quizResultDao: QuizResultDao,
+    private val userPreferences: UserPreferences
 ) : ViewModel() {
 
     var word: WordResponse? = null
@@ -59,6 +61,18 @@ class WordViewModel(
     fun loadQuizResults() {
         viewModelScope.launch {
             quizResults = quizResultDao.getAllResults()
+        }
+    }
+
+    fun saveQuestionCount(count: Int) {
+        viewModelScope.launch {
+            userPreferences.saveQuestionCount(count)
+        }
+    }
+
+    fun loadQuestionCount(onLoaded: (Int) -> Unit) {
+        viewModelScope.launch {
+            onLoaded(userPreferences.getQuestionCount())
         }
     }
 }

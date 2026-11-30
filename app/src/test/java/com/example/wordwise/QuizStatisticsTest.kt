@@ -35,5 +35,15 @@ class QuizStatisticsTest {
         assertEquals(0.0, accuracy, 0.01)
     }
 
+    @Test
+    fun calculateAccuracy_returns50PercentForHalfScore() {
+        val score = 5
+        val totalQuestions = 10
+
+        val accuracy = (score.toDouble() / totalQuestions) * 100
+
+        assertEquals(50.0, accuracy, 0.01)
+    }
+
 
 }

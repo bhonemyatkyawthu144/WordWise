@@ -22,6 +22,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import com.example.wordwise.ui.theme.WordWiseTheme
+import androidx.compose.runtime.LaunchedEffect
+import org.koin.androidx.compose.koinViewModel
+import com.example.wordwise.viewmodel.WordViewModel
+import org.koin.androidx.compose.koinViewModel
+import androidx.compose.runtime.LaunchedEffect
+
 
 private const val HOME_ROUTE = "home"
 private const val ACTIVITY_ROUTE = "activity"
@@ -37,6 +43,12 @@ fun WordWiseNavigation() {
     var selectedDifficulty by remember { mutableStateOf("Medium") }
     var soundEnabled by remember { mutableStateOf(true) }
     var darkModeEnabled by remember { mutableStateOf(false) }
+    val viewModel: WordViewModel = koinViewModel()
+    LaunchedEffect(Unit) {
+        viewModel.loadQuestionCount { savedCount ->
+            selectedQuestionCount = savedCount
+        }
+    }
 
     WordWiseTheme(
         darkTheme = darkModeEnabled
@@ -78,6 +90,7 @@ fun WordWiseNavigation() {
                         selectedQuestionCount = selectedQuestionCount,
                         onQuestionCountChange = {
                             selectedQuestionCount = it
+                            viewModel.saveQuestionCount(it)
                         },
                         selectedDifficulty = selectedDifficulty,
                         onDifficultyChange = {

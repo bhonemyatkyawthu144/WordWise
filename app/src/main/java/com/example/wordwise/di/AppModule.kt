@@ -7,6 +7,7 @@ import com.example.wordwise.data.repository.WordRepository
 import com.example.wordwise.viewmodel.WordViewModel
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
+import com.example.wordwise.data.local.UserPreferences
 
 val appModule = module {
 
@@ -30,8 +31,13 @@ val appModule = module {
         get<WordWiseDatabase>().quizResultDao()
     }
 
+    single {
+        UserPreferences(get())
+    }
+
     viewModel {
         WordViewModel(
+            get(),
             get(),
             get()
         )
