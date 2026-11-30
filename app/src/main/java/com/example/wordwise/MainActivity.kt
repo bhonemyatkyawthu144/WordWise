@@ -188,7 +188,7 @@ fun WordWiseHomeScreen(
                 ProgressCard(
                     icon = Icons.Default.MenuBook,
                     value = quizResults.sumOf { it.totalQuestions }.toString(),
-                    label = "Words",
+                    label = "Questions Answered",
                     modifier = Modifier.weight(1f)
                 )
 
