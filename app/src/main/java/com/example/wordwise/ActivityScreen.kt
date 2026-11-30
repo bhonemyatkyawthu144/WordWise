@@ -36,6 +36,7 @@ import com.example.wordwise.viewmodel.WordViewModel
 import android.media.AudioManager
 import android.media.ToneGenerator
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.foundation.clickable
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -551,6 +552,11 @@ fun ActivityScreen(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
+                            .clickable {
+                                if (!answerSubmitted) {
+                                    selectedAnswer = answer
+                                }
+                            }
                             .padding(horizontal = 8.dp, vertical = 6.dp),
                         verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
                     ) {
